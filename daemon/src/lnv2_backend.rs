@@ -2120,7 +2120,7 @@ fn gc_lnv2_invoice_index(
                     AND expires_at > 0
                     AND expires_at < MIN(unixepoch(), ?1) - ?2
                   LIMIT ?3)",
-            params![now, retention_secs, BATCH],
+            params![now, retention_secs, BATCH as i64],
         )?;
         total += deleted;
         if deleted < BATCH {
@@ -2142,7 +2142,7 @@ fn gc_lnv2_pay_index(conn: &Connection, now: i64, retention_secs: i64) -> Result
                     AND terminal_at IS NOT NULL
                     AND terminal_at < MIN(unixepoch(), ?1) - ?2
                   LIMIT ?3)",
-            params![now, retention_secs, BATCH],
+            params![now, retention_secs, BATCH as i64],
         )?;
         total += deleted;
         if deleted < BATCH {

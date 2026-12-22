@@ -19,7 +19,7 @@ anyhow = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 toml = "0.8"
-rusqlite = { version = "0.31", features = ["bundled"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
 clap = { version = "4", features = ["derive", "env"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["json"] }
@@ -156,4 +156,4 @@ nostr-relay-builder = "0.44"
 bitcoin = "0.32"
 # Direct sqlite access from the integration tests (e.g. the backup test seeds/reads the state DB and
 # fedimint index fixtures). Same version as the daemon dep.
-rusqlite = { version = "0.31", features = ["bundled"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
